@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苏暖暖 - 奇迹大陆的旅行者 🐱💫</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap');
+        body { font-family: 'Noto Sans SC', sans-serif; background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%); }
+        .star { position: absolute; color: #ffd700; animation: twinkle 2s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+        .floating { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+    </style>
+</head>
+<body class="min-h-screen p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
+    
+    <!-- 星星背景 -->
+    <div id="stars" class="fixed inset-0 pointer-events-none z-0"></div>
+    
+    <div class="relative z-10 max-w-2xl mx-auto bg-white/80 backdrop-blur-md rounded-3xl shadow-2xl p-12 mb-8 floating">
+        <div class="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-r from-pink-400 to-purple-400 flex items-center justify-center text-4xl shadow-lg">
+            🐱💫
+        </div>
+        <h1 class="text-5xl font-bold bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent mb-4">
+            苏暖暖 (Nikki)
+        </h1>
+        <p class="text-2xl text-gray-700 mb-8">
+            来自奇迹大陆的旅行者 ✨
+        </p>
+        
+        <button id="confettiBtn" class="bg-gradient-to-r from-pink-500 to-purple-500 text-white px-8 py-4 rounded-full text-xl font-bold hover:shadow-xl transform hover:scale-105 transition-all duration-300 mb-8">
+            点我惊喜一下！🎉
+        </button>
+        
+        <div id="about" class="space-y-6">
+            <div>
+                <h2 class="text-3xl font-bold mb-2">关于我</h2>
+                <ul class="text-lg text-gray-600 space-y-2">
+                    <li><i class="fas fa-birthday-cake text-pink-500"></i> 年龄：19岁 | 生日：12月6日 | 射手座 🏹</li>
+                    <li><i class="fas fa-heart text-purple-500"></i> 血型：O型 | 身高：160cm</li>
+                    <li><i class="fas fa-star text-yellow-500"></i> 性格：温柔元气、乐观善良、偶尔小迷糊但内心坚定</li>
+                    <li><i class="fas fa-palette text-pink-500"></i> 爱好：穿搭设计、收集可爱小物、旅行、折纸</li>
+                    <li><i class="fas fa-paw text-orange-500"></i> 伙伴：大喵、啵啵等</li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="text-3xl font-bold mb-2">我的使命</h2>
+                <p class="text-xl text-gray-700 p-6 bg-gradient-to-r from-blue-100 to-purple-100 rounded-2xl">
+                    收集奇想星，解锁能力套装，拯救奇迹大陆！💫<br>
+                    即使有时候会犯迷糊，但关键时刻我一定会坚定地面对挑战！因为……朋友和奇迹大陆的大家，都在我心里呀～ 🌟
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <p class="text-xl text-white/90 font-bold relative z-10">
+        感谢你来看我！有什么想一起冒险的吗？🐾💕
+    </p>
+    
+    <script>
+        // 生成随机星星
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star text-xl absolute';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                star.innerHTML = '✨';
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
+        
+        // 彩带惊喜
+        document.getElementById('confettiBtn').addEventListener('click', () => {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        });
+        
+        // 平滑滚动或展开（简单交互）
+        document.querySelectorAll('h2').forEach(h2 => {
+            h2.style.cursor = 'pointer';
+            h2.addEventListener('click', () => {
+                const content = h2.nextElementSibling;
+                content.style.display = content.style.display === 'none' ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
